@@ -1,0 +1,7 @@
+# Optional: only needed to rebuild animation tracks (not required to run the pet)
+numpy>=1.23.0
+Pillow>=9.0.0
+opencv-python>=4.7.0
+rembg>=2.0.50
+onnxruntime>=1.15.0
+# Also install FFmpeg separately and set FFMPEG path in scripts/build_v4_neural_tracks.py
