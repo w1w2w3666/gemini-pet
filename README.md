@@ -9,7 +9,7 @@ Windows 桌面宠物。角色是 **Gemini 哈基米** 的 Q 版猫娘二创形�
 日常使用请直接从 [Releases](https://github.com/w1w2w3666/hajimi-desktop-pet/releases) 下载绿色包，**不必安装 Python**：
 
 1. 打开最新 Release（例如 `v1.0.0`）
-2. 下载 `哈基米桌宠-改版-win-x64.zip`（约 815 MB，内含程序与全部可播放动画帧）
+2. 下载 `hajimi-desktop-pet-win-x64.zip`（约 815 MB，即「哈基米桌宠-改版」绿色包，内含程序与全部可播放动画帧）
 3. 解压到任意目录
 4. 双击 `哈基米桌宠-改版.exe` 即可运行
 
