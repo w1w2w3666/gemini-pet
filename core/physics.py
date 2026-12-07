@@ -22,7 +22,8 @@ class PetPhysics:
         self.gravity: float = 1650.0
         self.air_drag: float = 0.985
         self.floor_friction: float = 0.80
-        self.bounce_restitution: float = 0.45
+        # 四边统一弹性系数（落地 / 左右 / 顶）：要能看出弹几下，再收住
+        self.bounce_restitution: float = 0.64
 
         # 丝滑视觉形变状态（果冻缩放 + 惯性倾斜角度）
         self.scale_x: float = 1.0
@@ -99,10 +100,13 @@ class PetPhysics:
         pet_w: int,
         pet_h: int,
         gravity_enabled: bool = True,
+        bounce_enabled: bool = False,
     ) -> str:
         """
         推进一帧物理模拟。
         bounds: (left, top, right, bottom) 可活动屏幕区域。
+        bounce_enabled: 碰到屏幕四边（含底边）时弹性反弹，与重力开关独立。
+        gravity_enabled 只控制是否下落。关闭弹跳则贴边停下，可有轻微压扁。
         返回事件标记: "" | "landed" | "wall_hit"
         """
         dt = min(dt, 0.05)
@@ -116,66 +120,98 @@ class PetPhysics:
 
         if not self.is_dragging:
             if gravity_enabled:
-                if self.y < floor_y - 1.0 or abs(self.vy) > 15.0:
+                # Never snap-and-zero vy here: that ran before collision and
+                # swallowed landing bounce. Gravity always integrates unless
+                # she is firmly settled on the floor with almost no vertical speed.
+                settled = self.on_ground and self.y >= floor_y - 0.5 and abs(self.vy) < 20.0
+                if not settled:
                     self.on_ground = False
                     self.vy += self.gravity * dt
-                else:
-                    self.y = floor_y
-                    self.vy = 0.0
-                    self.on_ground = True
             else:
-                # 自由悬浮模式（若用户在菜单关闭重力，可停在屏幕任意高度）
-                self.vx *= 0.90
-                self.vy *= 0.90
-                if abs(self.vx) < 8.0:
-                    self.vx = 0.0
-                if abs(self.vy) < 8.0:
-                    self.vy = 0.0
-                self.on_ground = True
+                # 自由悬浮：绝不再施加重力。高速抛掷只走空气阻力，保持飞得动。
+                # 速度已经接近 0 时加大阻尼、提早刹停，缩短慢速飘尾。
+                settle_speed = 90.0
+                rest_cutoff = 22.0
+                slow = abs(self.vx) <= settle_speed and abs(self.vy) <= settle_speed
+                if slow:
+                    self.vx *= 0.72
+                    self.vy *= 0.72
+                    if abs(self.vx) < rest_cutoff:
+                        self.vx = 0.0
+                    if abs(self.vy) < rest_cutoff:
+                        self.vy = 0.0
 
             self.x += self.vx * dt
             self.y += self.vy * dt
             self.vx *= self.air_drag
+            if not gravity_enabled:
+                self.vy *= self.air_drag
 
-            # 左右屏幕边缘碰撞反弹
+            # 左右屏幕边缘：bounce_enabled 时弹性反弹，否则贴边停下
+            edge_speed = 50.0
             if self.x < min_x:
                 self.x = min_x
-                if abs(self.vx) > 120.0:
-                    self.vx = -self.vx * 0.65
-                    self.scale_x, self.scale_y = 0.86, 1.12
+                impact = abs(self.vx)
+                if bounce_enabled and impact > edge_speed:
+                    self.vx = -self.vx * self.bounce_restitution
+                    squash = min(0.20, impact / 2800.0)
+                    self.scale_x = 1.0 - squash * 0.85
+                    self.scale_y = 1.0 + squash
                     event = "wall_hit"
                 else:
-                    self.vx = abs(self.vx)
+                    if impact > 40.0:
+                        self.scale_x, self.scale_y = 0.92, 1.06
+                        event = "wall_hit"
+                    self.vx = 0.0
                 self.facing_right = True
             elif self.x > max_x:
                 self.x = max_x
-                if abs(self.vx) > 120.0:
-                    self.vx = -self.vx * 0.65
-                    self.scale_x, self.scale_y = 0.86, 1.12
+                impact = abs(self.vx)
+                if bounce_enabled and impact > edge_speed:
+                    self.vx = -self.vx * self.bounce_restitution
+                    squash = min(0.20, impact / 2800.0)
+                    self.scale_x = 1.0 - squash * 0.85
+                    self.scale_y = 1.0 + squash
                     event = "wall_hit"
                 else:
-                    self.vx = -abs(self.vx)
+                    if impact > 40.0:
+                        self.scale_x, self.scale_y = 0.92, 1.06
+                        event = "wall_hit"
+                    self.vx = 0.0
                 self.facing_right = False
 
-            # 顶部边界
+            # 顶部边界：同样受 bounce_enabled 控制（悬浮抛出也可弹）
             if self.y < min_y:
                 self.y = min_y
-                if self.vy < 0:
-                    self.vy = -self.vy * 0.45
+                impact = abs(self.vy)
+                if bounce_enabled and self.vy < 0 and impact > edge_speed:
+                    self.vy = -self.vy * self.bounce_restitution
+                    squash = min(0.20, impact / 2800.0)
+                    self.scale_x = 1.0 + squash
+                    self.scale_y = 1.0 - squash * 0.85
+                elif self.vy < 0:
+                    if impact > 40.0:
+                        self.scale_x, self.scale_y = 1.06, 0.92
+                    self.vy = 0.0
 
-            # 地面碰撞与 Q 弹缓冲
+            # 地面碰撞：底边弹跳只看 bounce_enabled，不要求重力
             if self.y >= floor_y:
                 impact = abs(self.vy)
                 self.y = floor_y
-                if impact > 240.0 and gravity_enabled:
-                    self.vy = -self.vy * self.bounce_restitution
-                    squash = min(0.24, impact / 3200.0)
+                min_floor_bounce = 90.0
+                if impact > min_floor_bounce and bounce_enabled:
+                    self.vy = -abs(self.vy) * self.bounce_restitution
+                    squash = min(0.28, impact / 2400.0)
                     self.scale_x = 1.0 + squash
                     self.scale_y = 1.0 - squash * 0.85
+                    self.on_ground = False
                     event = "landed"
                 else:
                     if not self.on_ground and impact > 60.0:
-                        self.scale_x, self.scale_y = 1.08, 0.93
+                        # 轻微落地压扁，不往上弹
+                        squash = min(0.16, impact / 4000.0)
+                        self.scale_x = 1.0 + max(0.08, squash)
+                        self.scale_y = 1.0 - max(0.07, squash * 0.85)
                         event = "landed"
                     self.vy = 0.0
                     self.on_ground = True

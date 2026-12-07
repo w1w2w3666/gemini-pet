@@ -6,5 +6,9 @@
   "tts_enabled": true,
   "api_base": "https://api.deepseek.com/v1",
   "api_key": "",
-  "model": "deepseek-flash"
+  "model": "deepseek-flash",
+  "bounce_enabled": false,
+  "mutter_enabled": false,
+  "personality": "soft_clingy",
+  "life_stream_enabled": true
 }

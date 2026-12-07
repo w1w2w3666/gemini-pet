@@ -156,6 +156,23 @@ V4_TRACKS = [
     ("balance_piggybank", "balance_piggybank.mp4", 12, 0.0, 0.0, False, False, 1.10),
     ("balance_kline", "balance_kline.mp4", 12, 0.0, 0.0, False, False, 1.10),
     ("balance_gold_chain", "balance_gold_chain.mp4", 12, 0.0, 0.0, False, False, 1.12),
+    # batch2 11 clips
+    ("play_ghost_eye", "play_ghost_eye.mp4", 12, 0.0, 0.0, False, False, 1.12),
+    ("work_code_fix", "work_code_fix.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    ("work_progress_bar", "work_progress_bar.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    ("work_window_pile", "work_window_pile.mp4", 12, 0.0, 0.0, False, False, 1.12),
+    ("work_overtime_nap", "work_overtime_nap.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    ("work_slacking", "work_slacking.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    ("play_monitor_perch", "play_monitor_perch.mp4", 12, 0.0, 0.0, False, False, 1.12),
+    ("daily_rain_window", "daily_rain_window.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    ("mood_jealous", "mood_jealous.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    ("mood_nuzzle", "mood_nuzzle.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    ("mood_startle", "mood_startle.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    # batch3 usable 8 (v2 sources staged as track names)
+    ("play_thanos_snap", "play_thanos_snap.mp4", 12, 0.0, 0.0, False, False, 1.12),
+    ("daily_ice_cup", "daily_ice_cup.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    ("look_around", "look_around.mp4", 12, 0.0, 0.0, False, False, 1.10),
+    ("stretch", "stretch.mp4", 12, 0.0, 0.0, False, False, 1.10),
 ]
 
 

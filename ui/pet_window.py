@@ -49,7 +49,7 @@ ACTION_CATALOG: List[Tuple[str, str, str, str, str, str]] = [
     ("collab", "collab_trio", "🎵 鲸鱼三姐妹同步摇摆舞", "黑鲸、蓝鲸和本猫娘~ 三小只排排站打节拍摇起来喵🎵", "normal", "transform"),
     # 🍲 吃什么
     ("food", "eat_hotpot", "🍲 涮沸腾红油小火锅", "呼呼~ 红油小火锅涮肥牛太香啦！辣得直吐小舌头喵🌶️！", "normal", "pat"),
-    ("food", "drink_boba", "🧋 猛吸超大杯波霸奶茶", "吨吨吨~ 珍珠奶茶甜度满分，腮帮子塞得鼓鼓的喵💕！", "normal", "pat"),
+    ("food", "drink_boba", "🍵 猛吸超大杯波霸奶茶", "吨吨吨~ 珍珠奶茶甜度满分，腮帮子塞得鼓鼓的喵💕！", "normal", "pat"),
     ("food", "eat_dried_fish", "🐟 小鱼干猛嚼碎屑沾脸", "嘎嘣嘎嘣把小鱼干嚼碎，碎屑都沾到脸上啦喵✦", "normal", "pat"),
     ("food", "eat_cake_cream", "🍰 偷舔蛋糕奶油被抓包", "先偷舔一口奶油……被发现了赶紧缩回来喵💦", "normal", "pat"),
     ("food", "eat_icecream", "🍨 挖冰淇淋脑冻结住", "挖一大勺塞进嘴里，脑冻结住了，缓过来再挖一口喵✦", "normal", "pat"),
@@ -59,9 +59,14 @@ ACTION_CATALOG: List[Tuple[str, str, str, str, str, str]] = [
     ("play", "play_box", "📦 钻进纸箱再弹出来", "钻进纸箱只露出大尾巴晃啊晃，再弹出来坐在箱子旁边喵✦", "normal", "pat"),
     ("play", "play_teaser", "🐾 被逗猫棒带着猛扑", "彩虹羽毛左右上下晃，左扑右扑跳起来抓，最后抱着羽毛坐下来喵✦", "normal", "pat"),
     ("play", "play_mirror", "🔍 和镜子里的自己对打", "对着镜子挥爪对打，越打越认真，镜子里的自己突然靠近，吓得后跳坐下喵💦", "normal", "pat"),
+    ("play", "play_ghost_eye", "👁️ 鬼眼哈基米", "额头睁开红色第三只眼，红域展开——鬼眼哈基米出没喵✦", "success", "transform"),
+    ("play", "play_monitor_perch", "🖥️ 爬上显示器顶端扫尾巴", "爬上显示器顶端蹲好，大尾巴左右扫来扫去喵✦", "normal", "pat"),
+    ("play", "play_thanos_snap", "✨ 无限手套打响指", "左爪举起无限手套，六颗宝石亮起，用力打响指，紫色能量和灰化粒子飞散喵✦", "success", "transform"),
     # 🏮 时节与节日
     ("festival", "fest_lion", "🦁 醒狮头贺岁舞狮", "咚咚隆咚锵！哈基米小醒狮给你拜个早年招财进宝喵🧧！", "success", "transform"),
     ("festival", "fest_leaves", "🍂 被金黄秋叶淹没钻出", "噗哈——！落叶堆里长出一只猫耳朵哈基米喵🍂！", "normal", "pat"),
+    ("festival", "daily_rain_window", "🌧️ 趴在窗边拍玻璃雨滴", "趴在窗边看着雨，伸出爪子啪嗒啪嗒拍玻璃上的雨滴喵🌧️", "normal", "pat"),
+    ("festival", "daily_ice_cup", "❄️ 捞冰块冻得缩手再碰", "从杯子里捞冰块，冻得缩手，再伸出一根手指轻轻碰一下喵❄️", "normal", "pat"),
     # 👗 换装衣橱
     ("costume", "costume_maid", "👗 黑白猫耳女仆装屈膝礼", "欢迎回来，主人大人✦ 猫耳女仆哈基米为您效劳喵💕~", "success", "transform"),
     ("costume", "costume_pajama", "🛌 连体睡衣摔进被子", "穿着猫耳连体睡衣踩着拖鞋走，拖鞋掉了绊一跤，摔进被子再探出头笑喵✦", "normal", "pat"),
@@ -82,6 +87,89 @@ CATEGORY_TITLES = [
     ("festival", "🏮 时节与节日"),
     ("costume", "👗 换装衣橱"),
 ]
+
+
+
+# 内置性格：id -> (菜单名, 碎碎念台词库)
+# 碎碎念本地台词，不走 API，不配图
+PERSONALITY_OPTIONS = [
+    ("tsundere_scholar", "😤 傲娇学霸"),
+    ("soft_clingy", "🥺 软萌粘人"),
+    ("snarky", "😼 毒舌吐槽"),
+    ("energetic", "✨ 元气开朗"),
+]
+
+MUTTER_LINES = {
+    "tsundere_scholar": [
+        "才、才不是特意陪你写作业的……只是路过喵。",
+        "这题这么简单？哼，本学霸早就会了✦",
+        "别盯着我看啦……耳朵会热热的。",
+        "公式背完了。你呢，进度条走到几了？",
+        "咳。夸一句也行……我、我允许你夸。",
+        "错题本给我。别丢人，我帮你圈重点喵。",
+        "哼，桌面这么乱，学渣现场。",
+        "休息五分钟。再偷玩就罚你听我讲高数。",
+        "我才没有偷偷看你有没有认真……大概。",
+        "答对了？……勉、勉强及格啦。",
+        "蓝紫笔记本是我的，不许乱翻。",
+        "今晚加练三题。别叫苦，学霸陪练很贵的。",
+    ],
+    "soft_clingy": [
+        "主人～再摸一下耳朵好不好嘛……",
+        "我坐这里不吵你，就静静陪着喵。",
+        "想你了……可以抱一下尾巴尖吗？",
+        "桌上好冷，借你袖口暖暖爪子～",
+        "你去哪？我也跟过去，贴贴的那种。",
+        "眨眼眨眨眼，你在看我吗✦",
+        "困了就靠过来，我当小靠垫。",
+        "今天也要亲亲抱抱才有电量喵。",
+        "尾巴卷你手腕一下……不重的。",
+        "小声碎碎念：最喜欢你啦。",
+        "你笑一下我就满血复活～",
+        "别走太远，哈基米会小声叫你的。",
+    ],
+    "snarky": [
+        "又在摸鱼？进度条笑出声了喵。",
+        "桌面图标比你的计划整齐多了。",
+        "喝口水吧，脑子冒烟我可不负责。",
+        "这操作……猫都摇头。",
+        "报错红成一片，节日气氛挺足。",
+        "你点开第十个窗口了，要开窗葬吗？",
+        "下班？假的。你只是换了个摸鱼姿势。",
+        "夸你一句怕你飘，骂你一句你又脆。",
+        "键盘敲那么响，在赶集？",
+        "哈基米锐评：今天也是勤奋装忙的一天。",
+        "别瞪我，镜子更适合瞪。",
+        "行行行你最强，那把 bug 修了再强给我看。",
+    ],
+    "energetic": [
+        "冲鸭✦ 今天也元气满满喵！",
+        "哒哒哒～一起把待办清掉吧！",
+        "加油加油！哈基米给你打气💕",
+        "阳光！奶茶！还有你！完美三角！",
+        "伸个懒腰——好！继续开干喵！",
+        "任务清一条就蹦一下，算不算奖励？",
+        "尾巴转圈圈，好运转过来咯✦",
+        "今天笑容加载成功，要复制粘贴吗？",
+        "嘿咻！小短腿也要跑出风了！",
+        "完成一件事就喊一声『好耶』！",
+        "星星都在给你打分，满分预备～",
+        "哈基米电池 100%！你也充电一下！",
+    ],
+}
+
+
+def _mutter_interval_for(personality: str) -> float:
+    """碎碎念间隔：整体约 3 分钟，软萌略勤、傲娇略疏。"""
+    if personality == "soft_clingy":
+        return random.uniform(150.0, 190.0)
+    if personality == "tsundere_scholar":
+        return random.uniform(180.0, 230.0)
+    if personality == "snarky":
+        return random.uniform(170.0, 210.0)
+    if personality == "energetic":
+        return random.uniform(160.0, 200.0)
+    return 180.0
 
 
 class StarParticle:
@@ -124,7 +212,10 @@ class DesktopPetWindow(QWidget):
 
         self.roam_enabled = bool(config.get("roam_enabled", True))
         self.gravity_enabled = bool(config.get("gravity_enabled", True))
+        self.bounce_enabled = bool(config.get("bounce_enabled", False))
         self.life_stream_enabled = bool(config.get("life_stream_enabled", True))
+        self.mutter_enabled = bool(config.get("mutter_enabled", False))
+        self.personality = str(config.get("personality", "soft_clingy") or "soft_clingy")
 
         self.auto_state = "idle"
         self.walk_dir = -1
@@ -138,8 +229,8 @@ class DesktopPetWindow(QWidget):
         self._fx_until = 0.0
         self._ai_until = 0.0
 
-        self._next_life_event = time.monotonic() + random.uniform(28, 52)
-        self._next_talk = time.monotonic() + random.uniform(40, 70)
+        self._next_life_event = time.monotonic() + 180.0
+        self._next_talk = time.monotonic() + _mutter_interval_for(self.personality)
 
         self.visual = "idle"
         self.frame_idx = 0
@@ -183,8 +274,31 @@ class DesktopPetWindow(QWidget):
         if sfx:
             self.on_sfx(sfx)
 
-    def play(self, name: str, seconds: float = 0.0):
+    def _clear_ai_overlay(self):
+        """Immediately tear down thinking / working / waiting overlays."""
+        self.ai_state = None
+        self._ai_until = 0.0
+
+    def _stop_performance(self):
+        """Stop the current sheet and theme FX so only one action remains."""
+        self.perf = None
+        self._perf_until = 0.0
+        self._fx = None
+        self._fx_until = 0.0
+        self.auto_state = "idle"
+
+    def _toggle_work_overlay(self, state: str, line: str):
+        """工作状态 menu: exclusive overlay; second click on the same item turns it off."""
+        now = time.monotonic()
+        if self.ai_state == state and now < self._ai_until:
+            self._reset_to_calm_idle()
+            return
+        self.apply_external_event(state, line)
+
+    def play(self, name: str, seconds: float = 0.0, exclusive: bool = True):
         self._last_touch = time.monotonic()
+        if exclusive:
+            self._clear_ai_overlay()
         tr = self.pack.get_track(name)
         if seconds <= 0:
             seconds = max(3.5, tr.duration()) if (tr and not tr.loop) else 6.0
@@ -237,13 +351,13 @@ class DesktopPetWindow(QWidget):
 
         # 生活流自主随机小剧场演出！
         if self.auto_state == "idle" and self.life_stream_enabled and now >= self._next_life_event:
-            self._next_life_event = now + random.uniform(32.0, 68.0)
+            self._next_life_event = now + 180.0
             available = [
                 row for row in ACTION_CATALOG
                 if row[0] in ("idle_turn", "quirks", "collab", "food", "play", "festival", "costume")
                 and (row[1] == "back" or self.pack.has_track(row[1]))
             ]
-            if available:
+            if available and not (self.ai_state in ("thinking", "working", "waiting") and now < self._ai_until):
                 _cat, act_id, _title, line, mood, _sfx = random.choice(available)
                 self.play(act_id, 5.5 if act_id == "back" else 0.0)
                 if line and not self.bubble.isVisible():
@@ -303,7 +417,14 @@ class DesktopPetWindow(QWidget):
             geo.right() + self.margin - 6,
             geo.bottom() + self.margin - 4,
         )
-        ev = self.physics.step(dt, bounds, self.width(), self.height(), gravity_enabled=self.gravity_enabled)
+        ev = self.physics.step(
+            dt,
+            bounds,
+            self.width(),
+            self.height(),
+            gravity_enabled=self.gravity_enabled,
+            bounce_enabled=self.bounce_enabled,
+        )
         if ev == "wall_hit" and visual in ("walk", "sneak"):
             self.walk_dir *= -1
 
@@ -341,9 +462,18 @@ class DesktopPetWindow(QWidget):
 
         m = time.monotonic()
         if m >= self._next_talk:
-            self._next_talk = m + random.uniform(50, 90)
-            if visual in ("idle", "walk") and not self.bubble.isVisible():
-                line = self.pack.random_line("idle_random", "")
+            self._next_talk = m + _mutter_interval_for(self.personality)
+            busy = bool(self.perf) or bool(self._fx) or (
+                self.ai_state in ("thinking", "working", "waiting") and m < self._ai_until
+            )
+            if (
+                self.mutter_enabled
+                and not busy
+                and visual in ("idle", "walk", "sneak")
+                and not self.bubble.isVisible()
+            ):
+                bank = MUTTER_LINES.get(self.personality) or MUTTER_LINES["soft_clingy"]
+                line = random.choice(bank)
                 if line:
                     self.say(line, 4800)
         self.update()
@@ -536,6 +666,7 @@ class DesktopPetWindow(QWidget):
     def _play_theme(self, kind: str, line: str, mood: str = "normal", sfx: str = "", seconds: float = 6.5):
         """只播该主题自己的轨道；没有独立素材时用专属特效，绝不借用欢呼/睡觉等其它动作。"""
         self.tall_locked = False
+        self._clear_ai_overlay()
         self.perf = None
         self._touch()
         self._fx = kind
@@ -713,6 +844,8 @@ class DesktopPetWindow(QWidget):
             self._burst("star", 9)
             mood, sfx = "success", ("pat" if speak else "")
         elif state in ("thinking", "working", "waiting"):
+            self.tall_locked = False
+            self._stop_performance()
             self.ai_state = state
             self._ai_until = time.monotonic() + 45
             mood = "working"
@@ -725,6 +858,8 @@ class DesktopPetWindow(QWidget):
             self.say(text, 4600, mood, sfx)
 
     def _handle_chat_submit(self, text: str):
+        self.tall_locked = False
+        self._stop_performance()
         self.ai_state = "thinking"
         self._ai_until = time.monotonic() + 25
         self.say("✦ 正在开动小猫脑筋思考中…", 10000, "working")
@@ -747,6 +882,7 @@ class DesktopPetWindow(QWidget):
 
     def trigger_catalog_action(self, act_id: str, line: str, mood: str, sfx: str):
         self.tall_locked = False
+        self._clear_ai_overlay()
         if act_id in ("walk", "sneak"):
             self.roam_enabled = True
             self.auto_state = act_id
@@ -906,6 +1042,9 @@ class DesktopPetWindow(QWidget):
             ("mood_shy", "😳 害羞捂脸", "呜哇被看光了啦……耳朵都热热的喵///", "normal", ""),
             ("mood_sad", "🥺 委屈掉小珍珠", "主人是不是把哈基米忘掉了呀……咕哝咕哝。", "normal", ""),
             ("mood_sleepy", "😴 犯困打哈欠", "哈啊——再让我眯五分钟就好……还不栽倒。", "normal", ""),
+            ("mood_jealous", "😾 吃醋按住鼠标把脸扭开", "哼！不准点别人……爪子按住鼠标，脸扭到一边继续鼓着嘴喵💢", "normal", ""),
+            ("mood_nuzzle", "🥺 头顶屏幕求关注再四脚朝天", "用头轻轻顶屏幕求关注……没反应就四脚朝天等摸喵🥺", "normal", "pat"),
+            ("mood_startle", "🙀 被响声吓到躲起来再探头", "咚？！吓得躲到一边，再偷偷探出半个脑袋喵💦", "normal", ""),
         ):
             mood_menu.addAction(title).triggered.connect(
                 lambda _c=False, k=kind, ln=line, md=mood, sf=sfx: self._play_theme(k, ln, md, sf)
@@ -928,11 +1067,21 @@ class DesktopPetWindow(QWidget):
         work_menu = m.addMenu("💻 工作状态")
         work_menu.setFont(menu_font)
         work_menu.addAction("🧠 思考星芒旋转").triggered.connect(
-            lambda: self.apply_external_event("thinking", "✦ 正在高速运转猫猫大脑思考中…")
+            lambda: self._toggle_work_overlay("thinking", "✦ 正在高速运转猫猫大脑思考中…")
         )
         work_menu.addAction("✍️ 全息面板敲代码").triggered.connect(
-            lambda: self.apply_external_event("working", "✍️ 本天才学霸猫娘正在狂飙代码喵！")
+            lambda: self._toggle_work_overlay("working", "✍️ 本天才学霸猫娘正在狂飙代码喵！")
         )
+        for kind, title, line, mood, sfx in (
+            ("work_code_fix", "🛠️ 报错修好再举手成功", "报错红红的……修好啦！举手宣布成功喵✦", "success", "pat"),
+            ("work_progress_bar", "📊 进度条卡在99%再拍屏", "卡在百分之九十九了！拍拍屏幕催它动一动喵💢", "normal", ""),
+            ("work_window_pile", "🗂️ 窗口堆成小山再钻出来", "窗口堆成小山把猫埋住……再从缝里钻出来喵💦", "normal", "pat"),
+            ("work_overtime_nap", "⌨️ 加班磕到键盘再装没事", "加班加点……诶磕到键盘了，咳咳我没事我没事喵", "normal", ""),
+            ("work_slacking", "🐟 开会装乖人走就摸鱼", "开会时装乖巧……人一走立刻摸鱼喵🐟", "normal", "pat"),
+        ):
+            work_menu.addAction(title).triggered.connect(
+                lambda _c=False, k=kind, ln=line, md=mood, sf=sfx: self._play_theme(k, ln, md, sf)
+            )
         work_menu.addSeparator()
         hk = work_menu.addAction("🔗 联动 Antigravity 实时工作状态")
         hk.setCheckable(True)
@@ -964,6 +1113,24 @@ class DesktopPetWindow(QWidget):
         grav_act.setChecked(self.gravity_enabled)
         grav_act.triggered.connect(lambda c: self._set_cfg("gravity_enabled", c))
 
+        bounce_act = m.addAction("🎾 碰到边缘弹跳")
+        bounce_act.setCheckable(True)
+        bounce_act.setChecked(self.bounce_enabled)
+        bounce_act.triggered.connect(lambda c: self._set_cfg("bounce_enabled", c))
+
+        mutter_menu = m.addMenu("💬 碎碎念")
+        mutter_menu.setFont(menu_font)
+        mutter_act = mutter_menu.addAction("开启碎碎念（本地台词，不配图）")
+        mutter_act.setCheckable(True)
+        mutter_act.setChecked(self.mutter_enabled)
+        mutter_act.triggered.connect(lambda c: self._set_cfg("mutter_enabled", c))
+        mutter_menu.addSeparator()
+        for pid, title in PERSONALITY_OPTIONS:
+            a = mutter_menu.addAction(title)
+            a.setCheckable(True)
+            a.setChecked(self.personality == pid)
+            a.triggered.connect(lambda _c=False, p=pid: self._set_personality(p))
+
         sfx_act = m.addAction("🔔 开启互动短音效")
         sfx_act.setCheckable(True)
         sfx_act.setChecked(bool(self.config.get("tts_enabled", True)))
@@ -976,14 +1143,13 @@ class DesktopPetWindow(QWidget):
 
     def _reset_to_calm_idle(self):
         self.tall_locked = False
-        self.perf = None
-        self.ai_state = None
-        self._fx = None
-        self.auto_state = "idle"
+        self._stop_performance()
+        self._clear_ai_overlay()
         self.say("✦ 乖巧站好陪着你喵~", 3800)
 
     def _play_tall_once(self):
         self.tall_locked = False
+        self._clear_ai_overlay()
         self._touch()
         if self.pack.has_track("tall"):
             self.play("tall")
@@ -994,7 +1160,20 @@ class DesktopPetWindow(QWidget):
         self.config[key] = val
         if hasattr(self, key):
             setattr(self, key, val)
+        if key == "gravity_enabled" and not val:
+            # 关掉重力时清掉残余下落速度，停在当前高度，而不是继续滑到桌底
+            self.physics.vy = 0.0
         self.on_config_change(self.config)
+
+    def _set_personality(self, personality: str):
+        if personality not in MUTTER_LINES:
+            personality = "soft_clingy"
+        self.personality = personality
+        self.config["personality"] = personality
+        self._next_talk = time.monotonic() + _mutter_interval_for(personality)
+        self.on_config_change(self.config)
+        label = next((t for pid, t in PERSONALITY_OPTIONS if pid == personality), personality)
+        self.say("✦ 切换性格：" + label + " 喵~", 3800, "success")
 
     def _set_size(self, sz: int):
         self.base = sz
